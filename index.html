@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Yousif Subhi - IT, Web Development and General Accounting Portfolio">
+<title>Yousif IT | Portfolio</title>
+
+<style>
+:root {
+  --bg:#0b1020;
+  --surface:#111a2e;
+  --card:rgba(20,32,53,.82);
+  --text:#f4f7ff;
+  --muted:#a3b0c5;
+  --accent:#58c7ff;
+  --accent2:#8b7cff;
+  --border:rgba(255,255,255,.09);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+.container{width:90%;max-width:1100px;margin:auto}
+
+/* Background */
+body:before{
+  content:"";
+  position:fixed;
+  width:450px;height:450px;
+  background:#285bba;
+  filter:blur(150px);
+  opacity:.13;
+  top:5%;right:-200px;
+  pointer-events:none;
+  z-index:-1;
+}
+body:after{
+  content:"";
+  position:fixed;
+  width:350px;height:350px;
+  background:#794bce;
+  filter:blur(150px);
+  opacity:.12;
+  bottom:0;left:-150px;
+  pointer-events:none;
+  z-index:-1;
+}
+
+/* Navigation */
+header{
+  position:fixed;top:0;width:100%;z-index:1000;
+  background:rgba(11,16,32,.85);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+nav{
+  height:75px;display:flex;
+  justify-content:space-between;align-items:center;
+}
+.logo{font-size:23px;font-weight:bold;letter-spacing:1px}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{
+  color:var(--muted);font-size:14px;
+  transition:.3s;
+}
+.nav-links a:hover{color:var(--accent)}
+.menu{
+  display:none;background:none;color:white;
+  border:1px solid var(--border);
+  border-radius:8px;padding:8px 12px;font-size:22px;
+}
+
+/* Hero */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:130px 0 70px;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  align-items:center;gap:40px;
+}
+.status{
+  display:inline-flex;align-items:center;gap:9px;
+  color:var(--accent);font-size:13px;
+  padding:8px 15px;border:1px solid var(--border);
+  border-radius:30px;background:var(--card);
+  margin-bottom:24px;
+}
+.dot{
+  width:8px;height:8px;border-radius:50%;
+  background:#4ade80;
+  box-shadow:0 0 12px #4ade80;
+}
+.hero h1{
+  font-size:clamp(40px,6vw,68px);
+  line-height:1.15;margin-bottom:15px;
+}
+.gradient{
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;
+  background-clip:text;color:transparent;
+}
+.hero h2{font-size:20px;color:#c4d3e8;font-weight:500}
+.hero p{color:var(--muted);margin:20px 0;max-width:570px}
+.buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+.btn{
+  display:inline-block;padding:12px 23px;
+  border-radius:9px;font-weight:bold;font-size:14px;
+  transition:.3s;
+}
+.btn-primary{
+  background:linear-gradient(100deg,var(--accent),var(--accent2));
+  color:#08101f;
+}
+.btn-outline{border:1px solid var(--border)}
+.btn:hover{transform:translateY(-4px);box-shadow:0 8px 25px #58c7ff22}
+
+/* Profile */
+.profile{
+  position:relative;text-align:center;
+}
+.profile-box{
+  width:270px;height:310px;margin:auto;
+  border:1px solid var(--border);
+  border-radius:25px;
+  background:linear-gradient(145deg,#172943,#101629);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  box-shadow:0 20px 70px #0005;
+  animation:float 5s ease-in-out infinite;
+}
+.profile-box img{
+  width:100%;height:100%;object-fit:cover;
+}
+.profile-placeholder{
+  font-size:85px;color:var(--accent);
+}
+.profile-caption{
+  margin-top:17px;color:var(--muted);
+  font-size:14px;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+
+/* Sections */
+section{padding:95px 0}
+.section-heading{text-align:center;margin-bottom:45px}
+.section-heading small{
+  color:var(--accent);letter-spacing:3px;
+  font-size:12px;font-weight:bold;
+}
+.section-heading h2{font-size:34px;margin:7px 0}
+.section-heading p{color:var(--muted);font-size:14px}
+.
+panel{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;padding:28px;
+  transition:.3s;
+  backdrop-filter:blur(10px);
+}
+.panel:hover{
+  border-color:#58c7ff66;
+  transform:translateY(-5px);
+}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:22px;
+}
+.panel h3{color:var(--accent);margin-bottom:13px}
+.panel p{color:var(--muted);font-size:14px}
+
+/* Skills */
+.skill-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.skill-card .symbol{font-size:30px;margin-bottom:10px}
+.skill-card h3{font-size:17px;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{
+  padding:6px 11px;
+  font-size:12px;color:#dce8fa;
+  border:1px solid var(--border);
+  border-radius:7px;background:#ffffff08;
+}
+
+/* Experience */
+.timeline{max-width:750px;margin:auto}
+.timeline-item{
+  position:relative;padding:0 0 35px 30px;
+  border-left:1px solid #3c668c;
+}
+.timeline-item:before{
+  content:"";position:absolute;left:-6px;top:5px;
+  width:11px;height:11px;
+  border-radius:50%;background:var(--accent);
+  box-shadow:0 0 14px var(--accent);
+}
+.timeline-item small{color:var(--accent)}
+.timeline-item h3{margin:5px 0}
+.timeline-item p{color:var(--muted);font-size:14px}
+
+/* Services and Projects */
+.cards{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.card{
+  padding:25px;border-radius:15px;
+  background:var(--card);
+  border:1px solid var(--border);
+  transition:.35s;
+}
+.card:hover{
+  transform:translateY(-8px);
+  border-color:var(--accent);
+  box-shadow:0 15px 40px #0004;
+}
+.card-icon{font-size:32px;margin-bottom:13px}
+.card h3{font-size:17px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:13px}
+.card .tag{display:inline-block;margin-top:15px}
+
+/* Contact */
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:25px;
+}
+.contact-link{
+  display:block;margin:12px 0;padding:16px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  transition:.3s;
+}
+.contact-link:hover{border-color:var(--accent);color:var(--accent)}
+input,textarea{
+  width:100%;padding:13px;margin:7px 0;
+  border-radius:9px;border:1px solid var(--border);
+  background:#0b1427;color:white;font:inherit;
+}
+textarea{min-height:125px;resize:vertical}
+form button{
+  width:100%;padding:13px;border:0;
+  border-radius:9px;cursor:pointer;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  font-weight:bold;
+}
+footer{
+  text-align:center;padding:25px;
+  border-top:1px solid var(--border);
+  color:var(--muted);font-size:13px;
+}
+
+/* Reveal */
+.reveal{
+  opacity:0;transform:translateY(25px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:800px){
+  .menu{display:block}
+  .nav-links{
+    display:none;position:absolute;top:75px;
+    left:0;width:100%;padding:25px 5%;
+    background:#0b1020;flex-direction:column;gap:18px;
+    border-bottom:1px solid var(--border);
+  }
+  .nav-links.open{display:flex}
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero p{margin:20px auto}
+  .buttons{justify-content:center}
+  .skill-grid,.cards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+  .skill-grid,.cards,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .profile-box{width:220px;height:250px}
+  section{padding:70px 0}
+  .hero h1{font-size:42px}
+}
+.contact-boxes {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+  max-width:850px;
+  margin:auto;
+}
+
+.contact-boxes {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.contact-box {
+    flex: 1;
+    max-width: 260px;
+    text-align: center;
+}
+
+.contact-box:hover {
+  transform:translateY(-9px);
+  border-color:var(--accent);
+  box-shadow:0 12px 35px #58c7ff25;
+}
+
+.contact-icon {
+  font-size:38px;
+  margin-bottom:12px;
+}
+
+.contact-box h3 {
+  margin-bottom:5px;
+}
+
+.contact-box p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.contact-box span {
+  display:inline-block;
+  margin-top:15px;
+  color:var(--accent);
+  font-size:13px;
+  font-weight:bold;
+}
+
+@media(max-width:600px) {
+  .contact-boxes {
+    grid-template-columns:1fr;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+<nav>
+<a href="#home" class="logo">YOUSIF<span>.</span></a>
+<button class="menu" onclick="toggleMenu()">☰</button>
+<ul class="nav-links" id="navLinks">
+<li><a href="#home">Home</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#accounting">Accounting</a></li>
+<li><a href="#experience">Experience</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<div class="container hero-grid">
+
+<div class="reveal">
+<div class="status"><span class="dot"></span> Available for Opportunities</div>
+<h1>Hi, I'm <span class="gradient">Yousif Subhi</span></h1>
+<h2>IT Student | Web Developer | Accounting</h2>
+<p>
+I am interested in technology, programming and general business accounting.
+I enjoy building websites, organizing financial records
+and finding practical solutions to everyday challenges.
+</p>
+<div class="buttons">
+<a href="#projects" class="btn btn-primary">Explore My Work</a>
+<a href="#contact" class="btn btn-outline">Contact Me</a>
+</div>
+</div>
+
+<div class="profile reveal">
+<div class="profile-box">
+<img src="y.PNG" alt="Yousif Subhi"
+onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+<div class="profile-placeholder" style="display:none">YS</div>
+</div>
+<div class="profile-caption">IT & Business Skills</div>
+</div>
+
+</div>
+</section>
+
+<section id="about">
+<div class="container">
+<div class="section-heading reveal">
+<small>INTRODUCTION</small>
+<h2>About <span class="gradient">Me</span></h2>
+<p>A little about my background and interests</p>
+</div>
+<div class="about-grid">
+<div class="panel reveal">
+<h3>Who Am I?</h3>
+<p>
+I'm an IT student passionate about web development,
+computer systems and business operations.
+I have worked on practical website and spreadsheet projects
+and continue to develop my technical and professional skills.
+</p>
+</div>
+<div class="panel reveal">
+<h3>My Career Goal</h3>
+<p>
+My goal is to gain professional experience and contribute
+to a company or business through IT support, web development,
+data organization and general accounting assistance.
+I'm open to suitable job and freelance opportunities.
+</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="skills">
+<div class="container">
+<div class="section-heading reveal">
+<small>WHAT I KNOW</small>
+<h2>My <span class="gradient">Skills</span></h2>
+<p>Technical skills and practical knowledge</p>
+</div>
+
+<div class="skill-grid">
+
+<div class="panel skill-card reveal">
+<div class="symbol">💻</div>
+<h3>Programming</h3>
+<div class="tags">
+<span class="tag">HTML</span>
+<span class="tag">CSS</span>
+<span class="tag">C#</span>
+<span class="tag">PHP</span>
+<span class="tag">SQL</span>
+</div>
+</div>
+
+<div class="panel skill-card reveal">
+<div class="symbol">🖥️</div>
+<h3>IT & Computer</h3>
+<div class="tags">
+<span class="tag">Windows</span>
+<span class="tag">Troubleshooting</span>
+<span class="tag">Computer Basics</span>
+<span class="tag">Software Setup</span>
+</div>
+</div>
+
+<div class="panel skill-card reveal">
+<div class="symbol">🌐</div>
+<h3>Networking</h3>
+<div class="tags">
+<span class="tag">Cisco</span>
+<span class="tag">OSI Model</span>
+<span class="tag">TCP/IP</span>
+<span class="tag">Packet Tracer</span>
+</div>
+</div>
+
+<div class="panel skill-card reveal">
+<div class="symbol">📊</div>
+<h3>Microsoft Office</h3>
+<div class="tags">
+<span class="tag">Excel</span>
+<span class="tag">Access</span>
+<span class="tag">PowerPoint</span>
+<span class="tag">Data Entry</span>
+</div>
+</div>
+
+<div class="panel skill-card reveal">
+<div class="symbol">🧠</div>
+<h3>Professional Skills</h3>
+<div class="tags">
+<span class="tag">Problem Solving</span>
+<span class="tag">Organization</span>
+<span class="tag">Attention to Detail</span>
+<span class="tag">Learning</span>
+</div>
+</div>
+
+<div class="panel skill-card reveal">
+<div class="symbol">📈</div>
+<h3>Business Skills</h3>
+<div class="tags">
+<span class="tag">Business Calculations</span>
+<span class="tag">Record Keeping</span>
+<span class="tag">Invoice Preparation</span>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="accounting">
+<div class="container">
+<div class="section-heading reveal">
+<small>BUSINESS & FINANCE</small>
+<h2>General <span class="gradient">Accounting</span></h2>
+<p>Accounting and business operations knowledge</p>
+</div>
+
+<div class="cards">
+<div class="card reveal">
+<div class="card-icon">💰</div>
+<h3>Sales & Purchases</h3>
+<p>Recording daily sales, purchases and business transactions.</p>
+</div>
+
+<div class="card reveal">
+<div class="card-icon">🧾</div>
+<h3>Income & Expenses</h3>
+<p>Organizing income, expenses and daily financial records.</p>
+</div>
+
+<div class="card reveal">
+<div class="card-icon">📊</div>
+<h3>Profit & Loss</h3>
+<p>Calculating business profits, costs and financial differences.</p>
+</div>
+
+<div class="card reveal">
+<div class="card-icon">🏪</div>
+<h3>Cash Management</h3>
+<p>Following cash balances and daily cash transactions.</p>
+</div>
+
+<div class="card reveal">
+<div class="card-icon">📦</div>
+<h3>Inventory Records</h3>
+<p>Organizing product quantities and inventory calculations.</p>
+</div>
+
+<div class="card reveal">
+<div class="card-icon">📋</div>
+<h3>Financial Records</h3>
+<p>Preparing invoices and maintaining organized business records.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="experience">
+<div class="container">
+<div class="section-heading reveal">
+<small>MY JOURNEY</small>
+<h2>Education & <span class="gradient">Experience</span></h2>
+<p>My learning journey and practical work</p>
+</div>
+
+<div class="timeline">
+<div class="timeline-item reveal">
+<small>Information Technology</small>
+<h3>IT Student</h3>
+<p>Studying programming, databases, networking
+and computer technologies.</p>
+</div>
+
+<div class="timeline-item reveal">
+<small>Practical Learning</small>
+<h3>Web Development</h3>
+<p>Building websites using HTML and CSS,
+and learning software development with C#.</p>
+</div>
+
+<div class="timeline-item reveal">
+<small>Business & Accounting</small>
+<h3>General Accounting Skills</h3>
+<p>Practicing business calculations, financial records,
+sales, purchases and expense management.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="projects">
+<div class="container">
+<div class="section-heading reveal">
+<small>MY WORK</small>
+<h2>Featured <span class="gradient">Projects</span></h2>
+<p>Some practical projects and applications</p>
+</div>
+
+<div class="cards">
+<div class="card reveal">
+<div class="card-icon">💊</div>
+<h3>Pharmacy Website</h3>
+<p>A pharmacy website featuring product categories,
+navigation and responsive design.</p>
+<span class="tag">HTML / CSS</span>
+</div>
+
+<div class="card reveal">
+<div class="card-icon">📑</div>
+<h3>Business Invoice</h3>
+<p>An organized invoice template for business
+transactions and automatic calculations.</p>
+<span class="tag">Microsoft Excel</span>
+</div>
+
+<div class="card reveal">
+<div class="card-icon">🌐</div>
+<h3>Personal Portfolio</h3>
+<p>A professional personal website
+to showcase skills and career opportunities.</p>
+<span class="tag">Web Development</span>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+
+<div class="section-heading reveal">
+<small>GET IN TOUCH</small>
+<h2>Contact <span class="gradient">Me</span></h2>
+<p>Feel free to contact me anytime</p>
+</div>
+
+<div class="contact-boxes reveal">
+
+<a href="mailto:yousifsubhi88@gmail.com" class="contact-box">
+  <span>✉️</span>
+  <h3>Email Me</h3>
+  <p>Send me an email</p>
+</a>
+
+<a href="https://wa.me/9647517561675" target="_blank" class="contact-box">
+  <span>💬</span>
+  <h3>WhatsApp</h3>
+  <p>Chat with me directly</p>
+</a>
+
+
+
+
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 Yousif IT. All Rights Reserved.</p>
+<p>Designed with passion for technology and business.</p>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById("navLinks").classList.toggle("open");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    document.getElementById("navLinks").classList.remove("open");
+  });
+});
+
+// Scroll reveal animation
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(el=>{
+  observer.observe(el);
+});
+
+// Email contact
+function sendMessage(e){
+  e.preventDefault();
+
+  const recipient="YOUR_EMAIL@example.com";
+  const name=document.getElementById("visitorName").value;
+  const email=document.getElementById("visitorEmail").value;
+  const message=document.getElementById("visitorMessage").value;
+
+  const subject=encodeURIComponent("Portfolio Contact: "+name);
+  const body=encodeURIComponent(
+    "Name: "+name+
+    "\nEmail: "+email+
+    "\n\nMessage:\n"+message
+  );
+
+  window.location.href=
+    "mailto:"+recipient+
+    "?subject="+subject+
+    "&body="+body;
+}
+</script>
+
+</body>
+</html>
